@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enjoy the Moment AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;color:#e8bd60;font-weight:bold;letter-spacing:3px;border-bottom:1px solid #493b20}
+main{max-width:850px;margin:auto;padding:25px 18px}
+h1{text-align:center;font-size:36px}
+h1 span{color:#e8bd60}
+.sub{text-align:center;color:#aaa}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+.card{padding:22px;border:1px solid #514326;border-radius:18px;background:#15130f;color:#e8bd60}
+.chat{border:1px solid #514326;border-radius:20px;padding:18px}
+#messages{height:260px;overflow:auto;color:#ddd}
+input{width:72%;padding:15px;border-radius:12px;background:#222;color:white;border:1px solid #555}
+button{padding:14px;background:#e8bd60;border:0;border-radius:12px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>✦ ENJOY THE MOMENT</header>
+<main>
+<h1>Your ideas. <span>Our intelligence.</span></h1>
+<p class="sub">మీ వ్యక్తిగత AI సహాయకుడు • Your personal AI assistant</p>
+<div class="cards">
+<div class="card">✦ AI Chat<br><br>Ask anything</div>
+<div class="card">▧ Image Studio<br><br>Create images</div>
+<div class="card">◖ Voice Assistant<br><br>Talk naturally</div>
+<div class="card">⌘ Coding Help<br><br>Build your ideas</div>
+</div>
+<div class="chat">
+<h3>✦ Enjoy the Moment AI</h3>
+<div id="messages">నమస్కారం! 👋 Hello! నేను మీ AI Assistant.</div>
+<input id="msg" placeholder="మీ సందేశం టైప్ చేయండి...">
+<button onclick="send()">Send ↑</button>
+</div>
+</main>
+<script>
+function send(){
+const input=document.getElementById('msg');
+const box=document.getElementById('messages');
+if(!input.value.trim())return;
+box.innerHTML += '<p><b>You:</b> '+input.value.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</p>';
+box.innerHTML += '<p><b>Enjoy AI:</b> నమస్కారం! మీ సందేశం అందింది. నిజమైన AI సమాధానాల కోసం AI API కనెక్ట్ చేయాలి.</p>';
+input.value='';
+box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
